@@ -1,11 +1,16 @@
 <script setup lang="ts">
-import HelloWorld from './components/HelloWorld.vue'
-import TheWelcome from './components/TheWelcome.vue'
+// App acts as layout — pages are rendered in <router-view />
 </script>
 
 <template>
   <header>
     <img alt="Vue logo" class="logo" src="./assets/logo.svg" width="125" height="125" />
+
+    <nav style="text-align:center; margin-bottom:1rem;">
+      <a href="/">Home</a>
+      <span style="padding:0 0.5rem">•</span>
+      <a href="/input-example">Input Example</a>
+    </nav>
 
     <div class="wrapper">
       <HelloWorld msg="You did it!" />
@@ -13,7 +18,7 @@ import TheWelcome from './components/TheWelcome.vue'
   </header>
 
   <main>
-    <TheWelcome />
+    <router-view />
   </main>
 </template>
 
