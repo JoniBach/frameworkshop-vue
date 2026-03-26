@@ -8,7 +8,7 @@ const props = defineProps({
   showClear: { type: Boolean, default: true },
 })
 
-const emit = defineEmits(['update:modelValue'])
+const emit = defineEmits(['update:modelValue', 'blur'])
 
 function update(v: string) {
   emit('update:modelValue', v)
@@ -18,11 +18,12 @@ function update(v: string) {
 <template>
   <div class="text-input">
     <label v-if="label" class="text-input__label">{{ label }}</label>
-    <div class="text-input__row">
+      <div class="text-input__row">
       <input
         class="text-input__field"
         :value="modelValue"
         @input="update($event.target.value)"
+        @blur="$emit('blur')"
         :placeholder="placeholder"
       />
       <button
