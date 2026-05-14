@@ -6,10 +6,18 @@
   <header>
     <img alt="Vue logo" class="logo" src="./assets/logo.svg" width="125" height="125" />
 
-    <nav style="text-align:center; margin-bottom:1rem;">
-      <a href="/">Home</a>
-      <span style="padding:0 0.5rem">•</span>
-      <a href="/input-example">Input Example</a>
+    <nav style="display:grid; gap:0.75rem; text-align:center; margin-bottom:1rem;">
+      <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+        <a href="http://localhost:3001/">Angular</a>
+        <a href="http://localhost:3002/">React</a>
+        <a href="http://localhost:3003/">Vue</a>
+        <a href="http://localhost:3004/">Svelte</a>
+        <a href="http://localhost:3005/">Solid</a>
+      </div>
+      <div style="display:flex; gap:1rem; justify-content:center;">
+        <a href="/">Home</a>
+        <a href="/input-example">Example</a>
+      </div>
     </nav>
 
     <div class="wrapper">
