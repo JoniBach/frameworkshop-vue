@@ -1,8 +1,7 @@
 <script setup lang="ts">
-import { defineProps, defineEmits } from 'vue'
-
 const props = defineProps({
   label: String,
+  type: { type: String, default: 'text' },
   modelValue: { type: String, default: '' },
   placeholder: String,
   showClear: { type: Boolean, default: true },
@@ -13,6 +12,10 @@ const emit = defineEmits(['update:modelValue', 'blur'])
 function update(v: string) {
   emit('update:modelValue', v)
 }
+
+function onInput(event: Event) {
+  update((event.target as HTMLInputElement).value)
+}
 </script>
 
 <template>
@@ -21,8 +24,9 @@ function update(v: string) {
       <div class="text-input__row">
       <input
         class="text-input__field"
+        :type="type"
         :value="modelValue"
-        @input="update($event.target.value)"
+        @input="onInput"
         @blur="$emit('blur')"
         :placeholder="placeholder"
       />

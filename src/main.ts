@@ -7,6 +7,7 @@ import App from './App.vue'
 const routes = [
 	{ path: '/', component: () => import('./pages/Home.vue') },
 	{ path: '/input-example', component: () => import('./pages/InputExample.vue') },
+	{ path: '/auth/register', component: () => import('./pages/Register.vue') },
 ]
 
 const router = createRouter({
